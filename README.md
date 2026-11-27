@@ -355,3 +355,7 @@ Bez tworzenia nowych stworzeń podłączono cztery obrazy **obecne w publicznym 
 ## Gardarike — postacie i lokacje (27.11.2026)
 
 Dodano sześć kart NPC: Świętosław Rurykowicz (`swietoslaw`), Vlad (`vlad`), Rogwłod (`rogwlod`), Szebor (`szebor`), Mirosława (`miroslawa`), Daugirdas (`daugirdas`). Asgrim pozostaje bohaterem gracza z dotychczasowym portretem. Sieć postaci ma teraz 38 kart, 31 relacji i płótno 1600×1250; dotychczasowe pozycje kart zachowano. Atlas zawiera Holmgard i Jaćwieski Ostrów (`jacwieski-ostrow`), Bestiariusz — Verðandi (`verdandi`). Nowe karty mają puste pola `image` do czasu przypisania ilustracji. Opisy nie rozstrzygają wyników wyprawy, a wpis Bestiariusza nie wskazuje nieistniejącego rozdziału Kroniki. Przy późniejszym przypisywaniu portretów należy odtworzyć manifest i miniatury zgodnie z powyższą instrukcją.
+
+### Ilustracje Gardarike — przypisanie
+
+Podłączono sześć oryginalnych portretów NPC, dwa obrazy atlasu oraz finałową ilustrację Verðandi przy krośnie. Asgrim zachowuje dotychczasowy zoptymalizowany portret. Nowe PNG korzystają z istniejącego odroczonego ładowania oryginałów do czasu wygenerowania WebP; dotychczasowe miniatury i manifest pozostają bez zmian. Test portretów weryfikuje obecność i format sześciu nowych oryginałów, a dla pozostałych utrzymuje wymagania WebP i kompresji. Nie usunięto żadnego pliku użytkownika.

@@ -38,6 +38,7 @@ assert.equal(entries.get("harald-hardrada-nieumarly").placeId,"hardrada-mound");
 assert.equal(entries.get("zjawy-z-gospodarstwa").eventId,"gospodarstwo-zapomnianych");
 assert.match(entries.get("zjawy-z-gospodarstwa").history,/nie pokonała ich w bitwie/);
 const encounterArt={
+  "verdandi": "assets/bestiary/The Weaver of Fate’s Blood-Soaked Loom.png",
   "backahast": "assets/bestiary/Wikingowie kontra morski potwór w jaskini.png",
   "draugry-kurhanu": "assets/bestiary/Howling Draugr Beneath Ancient Runes.png",
   "harald-hardrada-nieumarly": "assets/bestiary/Clash in the Glacial Sanctuary.png",
@@ -63,6 +64,8 @@ assert.ok(!data.bestiary.some(e=>e.image===unassigned&&e.id!=="verdandi"),"Confi
 
 assert.equal(data.items.length,4,"Four public item cards including Gungnir");
 const images=[
+ ["holmgard","assets/locations/Holmgard_ Fortress at the River Mouth.png"],
+ ["jacwieski-ostrow","assets/locations/Antler Gate in the Mist.png"],
  ["gods-cauldron","assets/locations/Boiling Lake Beneath Stormy Peaks.png"],
  ["harstad","assets/locations/Harstad_ Royal Mead-Hall at Dusk.png"],
  ["yppsala-wodenhorgr","assets/locations/Stormbound Ritual at the World Tree.png"],

@@ -84,7 +84,7 @@ assert.equal(nodes["#maps-art"].src,"assets/locations/Gardarike_ Aged Rus’ Atl
 assert.deepEqual(actions.at(-1),["region","gardarike"]);
 assert.equal(nodes["#maps-marker-layer"].children.length,0,"Do not invent Rus pins");
 assert.equal(nodes["#maps-region-links"].children.length,0,"No duplicate Rus region control");
-assert.equal(nodes["#maps-place-list"].querySelectorAll(".maps-site-link").length,4,"Four Rus city cards");
+assert.equal(nodes["#maps-place-list"].querySelectorAll(".maps-site-link").length,5,"Four Rus city cards and the newly added Jaćwieski Ostrów");
 const app=fs.readFileSync("app.js","utf8");
 assert.ok(app.includes('function openAtlasPlace(id)') &&
   app.includes('switchView("maps");') &&

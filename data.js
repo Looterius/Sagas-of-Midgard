@@ -626,7 +626,7 @@ window.CHRONICLE = {
           "holmgard"
         ]
       },
-      "image": "",
+      "image": "assets/portraits/Świętosław Rurykowicz  Sveinvaldr Rúriksson.png",
       "description": "Świętosław Rurykowicz, nazywany przez ludzi Północy Sveinvaldrem Rúrikssonem, jest młodszym synem Hafgrimma i bratem Vlada, drugim w kolejności do dziedzictwa. Książę związany z Holmgardem, wychowany w świecie wojowników i przysiąg, łączy życzliwość wobec ludzi z przywiązaniem do prawa oraz obowiązków wobec rodu. Jego pozycja wiąże się zarówno z dowodzeniem zbrojnymi, jak i odpowiedzialnością za porozumienia między możnymi Gardarike.",
       "x": 10,
       "y": 990
@@ -644,7 +644,7 @@ window.CHRONICLE = {
           "novgorod"
         ]
       },
-      "image": "",
+      "image": "assets/portraits/Vlad, Prince of the Riverside Stronghold.png",
       "description": "Vlad jest starszym synem Hafgrimma oraz starszym bratem Świętosława Rurykowicza. Jako pierwszy dziedzic swojego ojca zajmuje szczególne miejsce w rodzie Rurykowiczów. Związany z Nowogrodem, należy do grona możnych, na których spoczywa odpowiedzialność za ciągłość władzy i stosunki między rodami Gardarike. Jego pozycję wyznaczają prawa dziedziczenia oraz obowiązki wobec rodzinnego domu.",
       "x": 211,
       "y": 990
@@ -662,7 +662,7 @@ window.CHRONICLE = {
           "holmgard"
         ]
       },
-      "image": "",
+      "image": "assets/portraits/Rogwłod, Commander of Holmgard.png",
       "description": "Rogwłod dowodzi gwardią Holmgardu i podlega bezpośrednio księciu Świętosławowi. Jest człowiekiem wojskowego rzemiosła, związanym z grodem, jego strażą i dziedzińcem ćwiczeń. W świecie, w którym pochodzenie otwiera wiele drzwi, Rogwłod reprezentuje również wartość sprawności, dyscypliny i szacunku zdobywanego pomiędzy wojownikami. Odpowiada za ludzi służących księciu i bezpieczeństwo jego siedziby.",
       "x": 412,
       "y": 990
@@ -677,7 +677,7 @@ window.CHRONICLE = {
           "gardarike"
         ]
       },
-      "image": "",
+      "image": "assets/portraits/Wszebor.png",
       "description": "Szebor jest słowiańskim możnowładcą, panem Małej Warowni nad rzeką i ojcem Mirosławy. Jego domostwo łączy funkcje obronne z życiem miejscowej społeczności: wokół warowni spotykają się sprawy rodziny, zbrojnej straży i obyczajów ludzi zamieszkujących okolicę. Jako gospodarz oraz ojciec uczestniczy w rozmowach między rodami, w których znaczenie mają honor domu, pokrewieństwo i zawierane porozumienia.",
       "x": 613,
       "y": 990
@@ -692,7 +692,7 @@ window.CHRONICLE = {
           "gardarike"
         ]
       },
-      "image": "",
+      "image": "assets/portraits/Mirosława.png",
       "description": "Mirosława jest córką Szebora, pana Małej Warowni nad rzeką. Wychowała się w domu słowiańskiego możnowładcy, gdzie obyczaj, więzi rodzinne i małżeństwa mają znaczenie dla całej społeczności. Biała zasłona noszona przez pannę młodą przed ślubem należy do tradycji jej ziem. Mirosława ma własną godność i wolę, a jej miejsce w świecie możnych nie ogranicza się wyłącznie do roli córki gospodarza.",
       "x": 814,
       "y": 990
@@ -704,7 +704,7 @@ window.CHRONICLE = {
       "grouping": {
         "role": "npc"
       },
-      "image": "",
+      "image": "assets/portraits/Daugirdas.png",
       "description": "Daugirdas jest jaćwieskim wojownikiem należącym do straży Mirosławy w Małej Warowni Szebora. Jego pochodzenie wiąże go z Jaćwingami, ludem pogranicza o własnych obyczajach i tradycjach. Służba wśród zbrojnych słowiańskiego możnowładcy stawia go na styku różnych społeczności, gdzie zaufanie, przysięgi i więzi między ludźmi bywają równie ważne jak sprawność w walce.",
       "x": 1015,
       "y": 990
@@ -1504,7 +1504,7 @@ window.CHRONICLE = {
     {
       id: "holmgard", name: "Holmgard", kind: "Miasto rzeczne", visibility: "known", parentRegionId: "gardarike",
       description: "Wielki gród i port Gardarike, położony blisko ujścia Dniepru do morza. Kolejne linie drewnianych palisad, ziemne wały, strażnice i nabrzeża świadczą o sile tego ośrodka.", history: "Holmgard jest twierdzą na szlaku rzecznym i ważnym ośrodkiem handlowym oraz wojskowym. Z miastem związany jest książę Świętosław, a jego gwardią dowodzi Rogwłod.",
-      image: "", personIds: ["swietoslaw","rogwlod"]
+      image: "assets/locations/Holmgard_ Fortress at the River Mouth.png", personIds: ["swietoslaw","rogwlod"]
     },
     {
       id: "novgorod", name: "Nowogród (Novgorod)", kind: "Miasto kupieckie", visibility: "known", parentRegionId: "gardarike",
@@ -1613,7 +1613,7 @@ window.CHRONICLE = {
       "parentRegionId": "gardarike",
       "description": "Jaćwieski gród położony na pograniczu, otoczony drewnianymi umocnieniami. Jego warowny charakter odróżnia go od otwartych osad nad rzekami Gardarike.",
       "history": "Miejsce związane z Jaćwingami, ich społecznością i obroną własnej ziemi. Na kartach kroniki nie zapisano jeszcze przebiegu wydarzeń na Ostrowie.",
-      "image": "",
+      "image": "assets/locations/Antler Gate in the Mist.png",
       "personIds": []
     }
   ],
@@ -1682,7 +1682,7 @@ window.CHRONICLE = {
       "placeId": "jacwieski-ostrow",
       "eventId": null,
       "symbol": "ᛟ",
-      "image": "",
+      "image": "assets/bestiary/The Weaver of Fate’s Blood-Soaked Loom.png",
       "summary": "Tajemnicza istota związana z nićmi losu i niezwykłym krosnem przeznaczenia.",
       "history": "Tkaczka Losu jest nadprzyrodzoną istotą, której postać i sploty nici przywodzą na myśl dawne opowieści o przeznaczeniu. W jej obecności granica między możliwymi drogami życia a tym, co już się dokonało, staje się niepewna. Jej dalsze losy i szczegółowy przebieg spotkania pozostają do zapisania w kronice."
     }
