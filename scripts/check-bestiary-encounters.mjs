@@ -9,8 +9,8 @@ vm.runInNewContext(contents("data.js"),sandbox,{filename:"data.js"});
 const data=sandbox.window.CHRONICLE;
 const entries=new Map(data.bestiary.map(item=>[item.id,item]));
 const expected=["troll-w-klatce","backahast","draugry-kurhanu",
-  "harald-hardrada-nieumarly","zjawy-z-gospodarstwa"];
-assert.deepEqual(Array.from(entries.keys()),expected,"Five public entries, stable IDs and story order");
+  "harald-hardrada-nieumarly","zjawy-z-gospodarstwa","verdandi"];
+assert.deepEqual(Array.from(entries.keys()),expected,"Six public entries, stable IDs and story order");
 const events=new Set(data.chronicle.map(item=>item.id));
 const places=new Map(data.places.map(item=>[item.id,item]));
 for(const entry of entries.values()){
@@ -23,6 +23,11 @@ for(const entry of entries.values()){
    assert.equal(entry.eventId,null);
    assert.match(entry.locationLabel,/Czarna sadzawka/);
    assert.match(entry.summary,/pierwszym sezonie/);
+ }else if(entry.id==="verdandi"){
+   assert.equal(entry.placeId,"jacwieski-ostrow");
+   assert.equal(entry.eventId,null,"Do not invent a Chronicle event");
+   assert.ok(places.has(entry.placeId));
+   if(entry.image) assert.ok(fs.existsSync(entry.image),"Missing assigned art");
  }else{
    assert.ok(events.has(entry.eventId),"Missing public event: "+entry.id);
    assert.ok(places.has(entry.placeId),"Missing public place: "+entry.id);
@@ -54,7 +59,7 @@ assert.ok(trollImage.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10]
 assert.ok(trollImage.readUInt32BE(16)>=600&&trollImage.readUInt32BE(20)>=600,"Troll art too small");
 const unassigned="assets/bestiary/Verðandi in the Moonlit Shrine.png";
 assert.ok(fs.existsSync(unassigned),"Preserve user-provided unmatched art");
-assert.ok(!data.bestiary.some(e=>e.image===unassigned),"Unconfirmed identity must not be attached");
+assert.ok(!data.bestiary.some(e=>e.image===unassigned&&e.id!=="verdandi"),"Confirmed portrait belongs only to Verðandi");
 
 assert.equal(data.items.length,4,"Four public item cards including Gungnir");
 const images=[
@@ -84,4 +89,4 @@ assert.ok(app.includes('entry.locationLabel'),"Allow truthful location label");
 assert.ok(html.includes('src="data.js?v='),"Public data file must have an explicit cache version");
 assert.ok(html.includes('src="data.js?v='),"Data must have browser cache version");
 assert.ok(html.includes('src="app.js?v='),"Renderer must have browser cache version");
-console.log("PASS — five public bestiary encounters, truthful links, original location images and no hidden stats");
+console.log("PASS — six public bestiary encounters, truthful links, original location images and no hidden stats");

@@ -15,11 +15,11 @@ const value=(primary,dimension,id)=>people.filter(p=>groups.matches(data,p,{
 })).map(p=>p.id).sort();
 const equals=(actual,expected,message)=>assert.equal([...actual].sort().join(","),[...expected].sort().join(","),message);
 
-assert.equal(people.length,32,"32 public characters, including the brothers of Vestmar");
+assert.equal(people.length,38,"38 public characters including six NPCs from Gardarike");
 assert.equal(new Set(ids).size,people.length,"Duplicate person ID");
 equals(value("heroes",null,null),["sianita","halvard","haroks","ylva","floki","asgrim"],"Six playable heroes");
 equals(value("npc",null,null),people.filter(p=>p.grouping?.role==="npc").map(p=>p.id),"NPC filter");
-assert.equal(value("npc",null,null).length,26,"26 known NPC");
+assert.equal(value("npc",null,null).length,32,"32 known NPC");
 equals(value("deceased",null,null),["sigurd","mord","floki"],"Only confirmed deaths");
 equals(value("rulers",null,null),["hroald","sigurd","sianita","alrek","halfdan","audbjorn","olaf-gudrodsson","alfheld-gudrodsson","torsten-gudrodsson"],"Confirmed jarls and claimants");
 equals(value("captives",null,null),["aslak","ragnvald-s"],"Both known prisoners");
@@ -28,8 +28,8 @@ assert.equal(value("all","settlements","hrafnvik").length,24,"Hrafnvik plus capt
 equals(value("deceased","settlements","hrafnvik"),["sigurd","floki","mord"],"Dead Hrafnvik persons");
 equals(value("heroes","settlements","hrafnvik"),["sianita","halvard","haroks","ylva","floki","asgrim"],"Hero settlement");
 assert.equal(value("heroes","settlements","skjorvik").length,0);
-equals(groups.options(data,"settlements").map(p=>p.id),["ejkjavik","hrafnvik","skjorvik"]);
-equals(groups.options(data,"kingdoms").map(p=>p.id),["agder","hordalands","fjordane","vestmar"]);
+equals(groups.options(data,"settlements").map(p=>p.id),["ejkjavik","hrafnvik","skjorvik","holmgard","novgorod"]);
+equals(groups.options(data,"kingdoms").map(p=>p.id),["agder","hordalands","fjordane","vestmar","gardarike"]);
 equals(groups.options(data,"families").map(p=>p.id),["rod-jarla","rod-svali","rod-gudrodssonow","rod-morotara","rod-astrid","rod-halfdana"]);
 equals(groups.options(data,"factions").map(p=>p.id),["druzyna-hrafnviku","berserkerzy","czciciele-odyna"]);
 equals(value("all","families","rod-halfdana"),["halfdan","asgrim"]);
@@ -55,7 +55,7 @@ const requiredDescriptions=[
   "sigurd","hroald","runa","sten","sianita","halvard","asgrim","svala",
   "mord","ulf","erik","ragnvald-p","styrbjorn","leif","hakon","floki","aslak",
   "torvald","morotar","astrid","anslem","haroks","ylva","ragnvald-s","haki",
-  "orm","alrek","halfdan","audbjorn","olaf-gudrodsson","alfheld-gudrodsson","torsten-gudrodsson"
+  "orm","alrek","halfdan","audbjorn","olaf-gudrodsson","alfheld-gudrodsson","torsten-gudrodsson","swietoslaw","vlad","rogwlod","szebor","miroslawa","daugirdas"
 ];
 equals(ids,requiredDescriptions);
 for(const p of people){
@@ -74,7 +74,7 @@ for(const p of people){
       assert.ok(data.characterGroupCatalog[catalog].some(r=>r.id===id&&r.visibility==="known"),
         "Unknown "+key+" "+p.id);
   assert.ok(Number.isFinite(p.x)&&Number.isFinite(p.y)&&p.x>=0&&p.y>=0&&
-    p.x+180<=1600&&p.y+240<=1000,"Card exceeds 1600×1000 canvas: "+p.id);
+    p.x+180<=1600&&p.y+240<=1250,"Card exceeds 1600×1250 canvas: "+p.id);
   if(p.image)
     assert.ok(fs.existsSync(p.image),"Missing earlier portrait for "+p.id);
 }
@@ -178,7 +178,7 @@ for(const kind of ["heroes","npc","deceased","rulers","captives"]){
   const layout=groups.layout(filtered);
   for(const p of filtered){
     const pos=layout[p.id];
-    assert.ok(pos.x>=0&&pos.x+180<=1600&&pos.y>=0&&pos.y+240<=1000,
+    assert.ok(pos.x>=0&&pos.x+180<=1600&&pos.y>=0&&pos.y+240<=1250,
       "Filtered card outside canvas "+kind+"/"+p.id);
   }
 }
@@ -241,10 +241,10 @@ assert.ok(hasRel("halfdan","asgrim","family","Ojciec i syn"));
 assert.ok(app.includes("x: dragging.startX + dx / state.zoom") &&
   app.includes("y: dragging.startY + dy / state.zoom"),"Free card dragging must be unclamped");
 assert.ok(!app.includes("Math.min(1600 - 180, dragging.startX"),"Old card boundary must stay removed");
-assert.equal(data.relationships.length,27);
+assert.equal(data.relationships.length,31);
 assert.ok(app.includes("const savedLayouts = new Map()") &&
   app.includes("const editedLayouts = new Set()"),"Filter layouts must survive switching");
 assert.ok(app.includes("380);") && app.includes("clearTouchHold"),
   "Touch long-press drag must coexist with ordinary one-finger pan");
 assert.ok(app.includes('portrait.draggable = false'),"Prevent native image dragging");
-console.log("PASS — 32 biographies, 27 verified relations, two new families, prisoner Ragnvald and free filtered dragging");
+console.log("PASS — 38 biographies, 31 verified relations, two new families, prisoner Ragnvald and free filtered dragging");

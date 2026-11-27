@@ -55,11 +55,11 @@
     let candidates = [];
     if (dimension === "kingdoms") {
       candidates = regions.filter(r => r.visibility === "known" &&
-        (r.kind === "Królestwo Drengrów" || r.kind === "Niezależna wyspa"))
+        (r.kind === "Królestwo Drengrów" || r.kind === "Niezależna wyspa" || r.id === "gardarike"))
         .map(r => ({ id: r.id, label: r.name }));
     } else if (dimension === "settlements") {
       candidates = places.filter(p => p.visibility === "known" &&
-        (p.id === "hrafnvik" || p.kind?.toLocaleLowerCase("pl").includes("osada")))
+        (p.id === "hrafnvik" || p.id === "holmgard" || p.id === "novgorod" || p.kind?.toLocaleLowerCase("pl").includes("osada")))
         .map(p => ({ id: p.id, label: p.name }));
     } else if (dimension === "families" || dimension === "factions") {
       candidates = (catalog[dimension] || []).filter(item => item.visibility === "known")
@@ -84,10 +84,10 @@
     const columns = Math.min(8, Math.max(1, Math.ceil(Math.sqrt(people.length * 1.8))));
     const rows = Math.max(1, Math.ceil(people.length / columns));
     const stepX = Math.min(225, (1600 - 180) / Math.max(1, columns - 1));
-    const stepY = Math.min(290, (1000 - 240) / Math.max(1, rows - 1));
+    const stepY = Math.min(290, (1250 - 240) / Math.max(1, rows - 1));
     const cardWidth = 180, cardHeight = 240;
     const startX = (1600 - (columns - 1) * stepX - cardWidth) / 2;
-    const startY = (1000 - (rows - 1) * stepY - cardHeight) / 2;
+    const startY = (1250 - (rows - 1) * stepY - cardHeight) / 2;
     return Object.fromEntries(people.map((p, i) => [
       p.id,
       { x: startX + (i % columns) * stepX, y: startY + Math.floor(i / columns) * stepY }

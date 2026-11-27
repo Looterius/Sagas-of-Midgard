@@ -10,8 +10,8 @@ for(const file of ["data.js","character-groups.js"]){
 }
 const data=source.window.CHRONICLE, groups=source.window.SOM_GROUPS;
 const people=new Map(data.people.map(p=>[p.id,p]));
-assert.equal(data.people.length,32);
-assert.equal(data.bestiary.length,5);
+assert.equal(data.people.length,38);
+assert.equal(data.bestiary.length,6);
 assert.equal(data.items.length,4);
 const knownPlaces=new Set(data.places.filter(p=>p.visibility==="known").map(p=>p.id));
 const knownEvents=new Set(data.chronicle.map(e=>e.id));
@@ -26,6 +26,9 @@ for(const [kind,entries] of [["bestiary",data.bestiary],["items",data.items]]){
     assert.equal(entry.placeId,null);
     assert.equal(entry.eventId,null);
     assert.ok(entry.locationLabel);
+  } else if (kind === "bestiary" && entry.id === "verdandi") {
+    assert.ok(knownPlaces.has(entry.placeId));
+    assert.equal(entry.eventId,null);
   } else {
     assert.ok(knownPlaces.has(entry.placeId),"Unknown public place in "+kind);
     assert.ok(knownEvents.has(entry.eventId),"Unknown public event in "+kind);
@@ -37,7 +40,7 @@ for(const [kind,entries] of [["bestiary",data.bestiary],["items",data.items]]){
 assert.equal(data.bestiary[0].id,"troll-w-klatce");
 assert.deepEqual(Array.from(data.bestiary,entry=>entry.id),[
   "troll-w-klatce","backahast","draugry-kurhanu",
-  "harald-hardrada-nieumarly","zjawy-z-gospodarstwa"
+  "harald-hardrada-nieumarly","zjawy-z-gospodarstwa","verdandi"
 ]);
 assert.deepEqual(Array.from(data.items,e=>e.id),[
  "gungnir","hrafnsauga-oko-kruka","srebrne-krazki","zlote-jablka-idunn"
@@ -130,6 +133,9 @@ const versions=[
  {url:"?view=bestiary&entry=troll-w-klatce",check:r=>r.view==="bestiary"&&r.entry==="troll-w-klatce"},
  {url:"?view=bestiary&entry=backahast",check:r=>r.view==="bestiary"&&r.entry==="backahast"},
  {url:"?view=bestiary&entry=harald-hardrada-nieumarly",check:r=>r.view==="bestiary"&&r.entry==="harald-hardrada-nieumarly"},
+ {url:"?view=bestiary&entry=verdandi",check:r=>r.view==="bestiary"&&r.entry==="verdandi"},
+ {url:"?view=maps&place=jacwieski-ostrow",check:r=>r.view==="maps"&&r.place==="jacwieski-ostrow"},
+ {url:"?view=relationships&postac=swietoslaw",check:r=>r.person==="swietoslaw"},
  {url:"?view=bestiary&entry=zjawy-z-gospodarstwa",check:r=>r.view==="bestiary"&&r.entry==="zjawy-z-gospodarstwa"},
  {url:"?view=items&entry=gungnir",check:r=>r.view==="items"&&r.entry==="gungnir"},
  {url:"?view=items&entry=hrafnsauga-oko-kruka",check:r=>r.view==="items"&&r.entry==="hrafnsauga-oko-kruka"},

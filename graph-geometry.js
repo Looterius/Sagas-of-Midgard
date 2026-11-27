@@ -1,9 +1,9 @@
-/* Wspólna geometria kart i relacji 1600×1000.
+/* Wspólna geometria kart i relacji 1600×1250.
    Router od ramki do ramki omija inne portrety korytarzami między kartami.
    Działa również dla gęstych czterech rzędów i po przesuwaniu postaci. */
 (() => {
   "use strict";
-  const CANVAS=Object.freeze({width:1600,height:1000});
+  const CANVAS=Object.freeze({width:1600,height:1250});
   const CARD=Object.freeze({width:180,height:240});
   const rect=pos=>({x:pos.x,y:pos.y,w:CARD.width,h:CARD.height});
   const center=r=>({x:r.x+r.w/2,y:r.y+r.h/2});

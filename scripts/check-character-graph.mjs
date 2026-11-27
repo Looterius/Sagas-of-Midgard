@@ -11,7 +11,7 @@ const data = env.window.CHRONICLE, groups = env.window.SOM_GROUPS;
 const graph = env.window.SOM_GRAPH_GEOMETRY;
 assert.ok(graph, "Missing reusable graph geometry module");
 assert.equal(graph.CANVAS.width, 1600);
-assert.equal(graph.CANVAS.height, 1000);
+assert.equal(graph.CANVAS.height, 1250);
 assert.equal(graph.CARD.width, 180);
 assert.equal(graph.CARD.height, 240);
 
@@ -37,7 +37,7 @@ function audit(label, people, positions) {
     assert.ok(result.isClear,label+": route collides "+rel.from+"/"+rel.to);
     assert.ok(edgePointOnRect(result.from,positions[rel.from]),label+": starting line misses card");
     assert.ok(edgePointOnRect(result.to,positions[rel.to]),label+": ending line misses card");
-    assert.ok(result.points.every(p=>p.x>=0&&p.x<=1600&&p.y>=0&&p.y<=1000),
+    assert.ok(result.points.every(p=>p.x>=0&&p.x<=1600&&p.y>=0&&p.y<=1250),
       label+": route leaves drawing canvas");
     for(const other of people) {
       if(other.id===rel.from||other.id===rel.to)continue;
@@ -94,15 +94,15 @@ for(const moved of [
 const html=fs.readFileSync("index.html","utf8");
 const css=fs.readFileSync("styles.css","utf8");
 const app=fs.readFileSync("app.js","utf8");
-assert.ok(html.includes('<script src="graph-geometry.js?v=free-v1" defer></script>'),
+assert.ok(html.includes('<script src="graph-geometry.js?v=rus-v1" defer></script>'),
   "Load geometry before app.js");
-assert.ok(html.includes('viewBox="0 0 1600 1000"')&&
-  html.includes('class="connections" width="1600" height="1000"'),
-  "SVG must use exactly the same 1600x1000 coordinate system");
+assert.ok(html.includes('viewBox="0 0 1600 1250"')&&
+  html.includes('class="connections" width="1600" height="1250"'),
+  "SVG must use exactly the same 1600x1250 coordinate system");
 assert.ok(!css.includes('.map-scene{width:1130px;height:870px}'),
   "Legacy CSS 1130x870 distorts all SVG connections");
-assert.ok(css.includes('.map-scene{width:1600px;height:1000px}'),
-  "Graph and cards need the same 1600x1000 scene");
+assert.ok(css.includes('.map-scene{width:1600px;height:1250px}'),
+  "Graph and cards need the same 1600x1250 scene");
 assert.ok(css.includes('.map-viewport:before{display:none}'),
   "Misleading border inside clipped viewport should be removed");
 assert.ok(app.includes("graph.link(rel.from, rel.to, state.positions, state.visibleIds)"),
